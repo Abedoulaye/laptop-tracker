@@ -1,31 +1,29 @@
 package main.java.com.gputracker;
 
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.nodes.Element;
+import com.gputracker.api.ApiClient;
+import com.gputracker.normalize.Normalizer;
+import com.gputracker.scheduler.ScrapeScheduler;
+import com.gputracker.scrapers.BhScraper;
+import com.gputracker.scrapers.NeweggScraper;
+import com.gputracker.scrapers.Scraper;
 
-import java.io.IOException;
+import java.time.Duration;
+import java.util.List;
 
 public class Main {
-    public static void main(String[] args) throws IOException {
-        // 1. Download and parse the page
-        Document doc = Jsoup.connect("https://books.toscrape.com/")
-                .userAgent("LearningScraper/1.0")
-                .timeout(10_000)
-                .get();
+    public static void main(String[] args) {
+        String apiBase = System.getenv().getOrDefault("API_BASE_URL", "http://localhost:8080");
+        Duration interval = Duration.ofHours(4);
 
-        // 2. Select every product card
-        for (Element card : doc.select("article.product_pod")) {
+        List<Scraper> scrapers = List.of(
+                new NeweggScraper(),
+                new BhScraper()
+        );
 
-            // 3. Pull fields out of each card
-            String title = card.selectFirst("h3 a").attr("title");
-            String priceText = card.selectFirst("p.price_color").text(); // "£51.77"
-            String url = card.selectFirst("h3 a").absUrl("href");
+        ScrapeScheduler scheduler = new ScrapeScheduler(
+                scrapers, new Normalizer(), new ApiClient(apiBase), interval);
 
-            // 4. Clean the price into a number
-            double price = Double.parseDouble(priceText.replaceAll("[^0-9.]", ""));
-
-            System.out.println(title + " | " + price + " | " + url);
-        }
+        Runtime.getRuntime().addShutdownHook(new Thread(scheduler::stop));
+        scheduler.start();
     }
 }
