@@ -21,7 +21,7 @@ public class Normalizer {
     private static final Set<String> KNOWN_BRANDS = Set.of(
             "ASUS", "MSI", "GIGABYTE", "EVGA", "PNY", "ZOTAC", "SAPPHIRE",
             "XFX", "POWERCOLOR", "ASROCK", "NVIDIA", "AMD", "FOUNDERS EDITION",
-            "PALIT", "GAINWARD", "INNO3D", "COLORFUL", "BIOSTAR", "PNY"
+            "PALIT", "GAINWARD", "INNO3D", "COLORFUL", "BIOSTAR"
     );
 
     // Matches "RTX 4070", "RTX 4070 Ti", "RTX 4070 SUPER", "RX 7900 XTX", etc.

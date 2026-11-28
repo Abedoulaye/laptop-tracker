@@ -53,6 +53,18 @@ public class BhScraper implements Scraper {
             }
         }
         log.info("B&H: scraped {} listings", out.size());
+
+        // TEMP DEBUG — remove after selectors are fixed
+        if (!cards.isEmpty()) {
+            Element c = cards.first();
+            log.info("B&H DEBUG inner matches — name: {}, price: {}, avail: {}, link: {}",
+                    c.selectFirst("[data-selenium=miniProductPageProductName]") != null,
+                    c.selectFirst("[data-selenium=miniProductPagePrice]") != null,
+                    c.selectFirst("[data-selenium=miniProductPageProductAvailability]") != null,
+                    c.selectFirst("a[href]") != null);
+            // ... existing 800-char dump
+        }
         return out;
     }
+    
 }
