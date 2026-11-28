@@ -1,4 +1,4 @@
-package main.java.com.gputracker.scrapers;
+package com.gputracker.scrapers;
 
 import com.gputracker.model.RawListing;
 

@@ -1,4 +1,4 @@
-package main.java.com.gputracker;
+package com.gputracker;
 
 import com.gputracker.api.ApiClient;
 import com.gputracker.normalize.Normalizer;

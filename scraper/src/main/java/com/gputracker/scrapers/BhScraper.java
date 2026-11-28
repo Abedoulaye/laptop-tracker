@@ -1,4 +1,4 @@
-package main.java.com.gputracker.scrapers;
+package com.gputracker.scrapers;
 
 import com.gputracker.model.RawListing;
 import org.jsoup.Jsoup;
@@ -16,7 +16,7 @@ public class BhScraper implements Scraper {
     private static final Logger log = LoggerFactory.getLogger(BhScraper.class);
 
     private static final String URL =
-            "https://www.bhphotovideo.com/c/browse/computer-graphics-cards/ci/16642";
+            "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567?origSearch=gpu&sts=ma";
 
     @Override
     public String sourceName() { return "bh"; }

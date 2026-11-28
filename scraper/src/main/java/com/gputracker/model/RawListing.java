@@ -1,4 +1,4 @@
-package main.java.com.gputracker.model;
+package com.gputracker.model;
 
 /**
  * The unmodified output of a single product card on a site.

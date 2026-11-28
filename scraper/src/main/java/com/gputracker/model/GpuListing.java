@@ -1,4 +1,4 @@
-package main.java.com.gputracker.model;
+package com.gputracker.model;
 
 import java.math.BigDecimal;
 import java.time.Instant;

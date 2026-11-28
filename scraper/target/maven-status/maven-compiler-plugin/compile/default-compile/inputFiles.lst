@@ -1,0 +1,9 @@
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/Main.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/api/ApiClient.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/model/GpuListing.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/model/RawListing.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/normalize/Normalizer.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/scheduler/ScrapeScheduler.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/scrapers/BhScraper.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/scrapers/NeweggScraper.java
+/home/abedoulaye/repos/gpu-tracker/scraper/src/main/java/com/gputracker/scrapers/Scraper.java

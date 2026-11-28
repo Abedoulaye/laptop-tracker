@@ -1,4 +1,4 @@
-package main.java.com.gputracker.api;
+package com.gputracker.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -41,7 +41,7 @@ public class ApiClient {
 
         String body = mapper.writeValueAsString(listings);
         HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create(baseUrl + "/api/ingest/listings"))
+                .uri(URI.create(baseUrl + "/api/listings"))
                 .timeout(Duration.ofSeconds(15))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(body))

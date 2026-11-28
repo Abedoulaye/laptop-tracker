@@ -1,4 +1,4 @@
-package main.java.com.gputracker.scheduler;
+package com.gputracker.scheduler;
 
 import com.gputracker.api.ApiClient;
 import com.gputracker.model.GpuListing;
@@ -71,14 +71,22 @@ public class ScrapeScheduler {
 
         // 2. Normalize
         List<GpuListing> clean = new ArrayList<>();
+        int dropped = 0;
         for (RawListing r : raw) {
             try {
-                clean.add(normalizer.normalize(r));
+                GpuListing g = normalizer.normalize(r);
+                if (g.price() == null) {
+                    log.debug("skipping unpriceable listing: {}", r.rawTitle());
+                    dropped++;
+                    continue;
+                }
+                clean.add(g);
             } catch (Exception e) {
                 log.warn("Failed to normalize {}", r.url(), e);
+                dropped++;
             }
         }
-        log.info("Normalized {} listings", clean.size());
+        log.info("Normalized {} listings (dropped {} unpriceable)", clean.size(), dropped);
 
         // 3. Ship
         try {

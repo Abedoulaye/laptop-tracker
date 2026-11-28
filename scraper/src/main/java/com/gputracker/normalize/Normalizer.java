@@ -1,4 +1,4 @@
-package main.java.com.gputracker.normalize;
+package com.gputracker.normalize;
 
 import com.gputracker.model.GpuListing;
 import com.gputracker.model.RawListing;
