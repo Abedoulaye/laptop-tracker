@@ -16,6 +16,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+
+// ScrapeScheduler.java is responsible for orchestrating the scraping process and decidiing when it runs
 public class ScrapeScheduler {
 
     private static final Logger log = LoggerFactory.getLogger(ScrapeScheduler.class);

@@ -18,16 +18,16 @@ import java.util.List;
 public class ApiClient {
 
     private final String baseUrl;
-    private final HttpClient http;
-    private final ObjectMapper mapper;
+    private final HttpClient http; // Handles communication with our Go backend.
+    private final ObjectMapper mapper; // Converts our Java objects into JSON.
 
     public ApiClient(String baseUrl) {
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1)
-                : baseUrl;
-        this.http = HttpClient.newBuilder()
+                : baseUrl; // If the URL ends with /, remove the final /.
+        this.http = HttpClient.newBuilder() 
                 .connectTimeout(Duration.ofSeconds(10))
                 .build();
-        this.mapper = new ObjectMapper().registerModule(new JavaTimeModule());
+        this.mapper = new ObjectMapper().registerModule(new JavaTimeModule()); 
     }
 
     /**
@@ -35,7 +35,8 @@ public class ApiClient {
      * Retries up to 3 times on 5xx or network errors with backoff.
      * Throws on 4xx (that's a payload bug — no point retrying).
      */
-    public void postListings(List<GpuListing> listings) throws Exception {
+    public void postListings(List<GpuListing> listings) throws Exception { //  * POSTs a batch of GpuListing as JSON.
+
         if (listings.isEmpty()) return;
 
         String body = mapper.writeValueAsString(listings);

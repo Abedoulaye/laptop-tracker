@@ -13,6 +13,9 @@ import java.util.regex.Pattern;
  * Pure functions. No network. Takes a RawListing, returns a GpuListing.
  * Every messy-string concern lives here so it can be unit-tested and fixed in one place.
  */
+
+// This file, Normalizer.java, is responsible for taking messy GPU listing data scraped from websites and turning it into clean, structured GpuListing objects.
+
 public class Normalizer {
 
     private static final Set<String> KNOWN_BRANDS = Set.of(
