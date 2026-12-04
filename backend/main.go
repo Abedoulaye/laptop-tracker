@@ -11,9 +11,9 @@ import (
 func main() {
 
 	mux := http.NewServeMux()
-
+	port := os.Getenv("ADDRESS")
 	srv := &http.Server{
-		Addr:    ":" + os.Getenv("ADDRESS"),
+		Addr:    ":" + port,
 		Handler: corsMiddleware(mux),
 	}
 
@@ -33,5 +33,7 @@ func main() {
 			}
 		}
 	}()
+
+	log.Printf("Serving running on port: %s", port)
 	log.Fatal(srv.ListenAndServe())
 }
