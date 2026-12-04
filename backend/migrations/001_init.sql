@@ -24,3 +24,4 @@ CREATE TABLE hp_elitebooks (
     condition text,
     collected_at timestamp default current_timestamp
 );
+/* psql -U postgres -h localhost -d laptops -f migrations.sql */

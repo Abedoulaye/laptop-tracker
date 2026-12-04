@@ -21,11 +21,16 @@ func main() {
 	mux.HandleFunc("GET /prices", getPrices)
 
 	go func() {
-		collectAndInsert(context.Background()) // run once at startup
+		if err := collectAndInsert(context.Background()); err != nil {
+			log.Printf("Error during collect and insert in main.go: %v\n", err)
+			// this is here because our collectAndInsert doesn't log errors
+		} // run once at startup
 		t := time.NewTicker(6 * time.Hour)
 		defer t.Stop()
 		for range t.C {
-			collectAndInsert(context.Background())
+			if err := collectAndInsert(context.Background()); err != nil {
+				log.Printf("Error during collect and insert (ticker): %v\n", err)
+			}
 		}
 	}()
 	log.Fatal(srv.ListenAndServe())

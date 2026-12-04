@@ -25,7 +25,6 @@ func init() {
 	}
 
 	config.ConnConfig.User = os.Getenv("DB_USER")
-	config.ConnConfig.Password = os.Getenv("DB_PASSWORD")
 	config.ConnConfig.Host = os.Getenv("DB_HOST")
 	config.ConnConfig.Database = os.Getenv("DATABASE")
 	port, err := strconv.Atoi(os.Getenv("DB_PORT"))
