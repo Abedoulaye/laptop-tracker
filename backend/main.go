@@ -12,7 +12,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:    ":" + os.Getenv("ADDRESS"),
-		Handler: mux,
+		Handler: corsMiddleware(mux),
 	}
 
 	mux.HandleFunc("POST /insert", dbInsert)

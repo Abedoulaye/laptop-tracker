@@ -14,7 +14,7 @@ var validTables = map[string]bool{
 	"hp_elitebooks":  true,
 }
 
-type Product struct {
+type PriceSnapshot struct {
 	ItemID      string    `json:"item_id"`
 	Title       string    `json:"title"`
 	PriceValue  float64   `json:"price_value"`
@@ -39,9 +39,9 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 	}
 	defer rows.Close()
 
-	res := []Product{}
+	res := []PriceSnapshot{}
 	for rows.Next() {
-		var p Product
+		var p PriceSnapshot
 		if err := rows.Scan(&p.ItemID, &p.Title, &p.PriceValue, &p.Condition, &p.CollectedAt); err != nil {
 			serverError(w, err, "error during scan")
 			return
