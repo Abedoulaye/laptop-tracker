@@ -15,27 +15,30 @@ var db *pgxpool.Pool
 
 func init() {
 	if err := godotenv.Load(); err != nil {
-		slog.Error(".env file not found")
+		slog.Error("No .env file detected")
 	}
 
 	config, err := pgxpool.ParseConfig("")
 	if err != nil {
-		log.Fatal(err)
+		log.Fatalf("Error occured during the Parse Config function: %v", err)
+		return
 	}
 
 	config.ConnConfig.User = os.Getenv("DB_USER")
 	config.ConnConfig.Password = os.Getenv("DB_PASSWORD")
 	config.ConnConfig.Host = os.Getenv("DB_HOST")
+	config.ConnConfig.Database = os.Getenv("DATABASE")
 	port, err := strconv.Atoi(os.Getenv("DB_PORT"))
 	if err != nil {
-		log.Fatalf("Error parsing port: %v", err)
+		log.Fatalf("Invalid port: %v", err)
+		return
 	}
 	config.ConnConfig.Port = uint16(port)
-	config.ConnConfig.Database = os.Getenv("DATABASE")
 
 	pool, err := pgxpool.NewWithConfig(context.Background(), config)
 	if err != nil {
-		log.Fatalf("Unable to create connection pool: %v", err)
+		log.Fatalf("Error creating connection pool: %v", err)
+		return
 	}
 	db = pool
 }
