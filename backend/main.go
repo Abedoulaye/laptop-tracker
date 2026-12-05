@@ -37,3 +37,5 @@ func main() {
 	log.Printf("Serving running on port: %s", port)
 	log.Fatal(srv.ListenAndServe())
 }
+
+// curl "http://localhost:8080/prices?table=thinkpads"

@@ -31,7 +31,7 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 		clientError(w, "invalid request", http.StatusBadRequest)
 		return
 	}
-	sql := fmt.Sprintf("SELECT item_id, title, price_value, condition, collected_at FROM %s ORDER BY collected_at DESC LIMIT 500", table)
+	sql := fmt.Sprintf("SELECT item_id, title, price_value, condition, collected_at FROM %s ORDER BY collected_at DESC LIMIT 50000", table)
 	rows, err := db.Query(ctx, sql)
 	if err != nil {
 		serverError(w, err, "db query failed in getPrices function")
