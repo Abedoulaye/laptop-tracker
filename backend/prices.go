@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"time"
@@ -34,6 +35,9 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 	sql := fmt.Sprintf("SELECT item_id, title, price_value, condition, collected_at FROM %s ORDER BY collected_at DESC LIMIT 50000", table)
 	rows, err := db.Query(ctx, sql)
 	if err != nil {
+		if errors.Is(err, context.Canceled) {
+			return
+		}
 		serverError(w, err, "db query failed in getPrices function")
 		return
 	}
@@ -43,6 +47,9 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		var p PriceSnapshot
 		if err := rows.Scan(&p.ItemID, &p.Title, &p.PriceValue, &p.Condition, &p.CollectedAt); err != nil {
+			if errors.Is(err, context.Canceled){
+				return
+			}
 			serverError(w, err, "error during scan")
 			return
 		}
@@ -50,6 +57,9 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := rows.Err(); err != nil {
+		if errors.Is(err, context.Canceled){
+			return
+		}
 		serverError(w, err, "error interating over products")
 		return
 	}
