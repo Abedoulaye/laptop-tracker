@@ -1,4 +1,4 @@
-module github.com/Abedoulaye/gpu-tracker
+module github.com/Abedoulaye/laptop-tracker
 
 go 1.27.3
 
