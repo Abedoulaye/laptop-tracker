@@ -1,8 +1,11 @@
 package main
 
 import (
+	"crypto/subtle"
+	"errors"
 	"net/http"
 	"os"
+	"strings"
 )
 
 func corsMiddleware(next http.Handler) http.Handler {
@@ -18,4 +21,22 @@ func corsMiddleware(next http.Handler) http.Handler {
 		//  A browser preflight sends OPTIONS, which won't match either pattern unless your middleware answers OPTIONS before the mux sees it.
 		next.ServeHTTP(w, r)
 	})
+}
+
+// openssl rand -hex 32
+func requireAPIKey(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		key := os.Getenv("API_KEY")
+		if key == "" {
+			serverError(w, errors.New("API_KEY not configured"), "requireAPIKey")
+			return
+		}
+
+		got := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		if subtle.ConstantTimeCompare([]byte(got), []byte(key)) != 1 {
+			clientError(w, "unauthorized", http.StatusUnauthorized)
+			return
+		}
+		next.ServeHTTP(w, r)
+	}
 }

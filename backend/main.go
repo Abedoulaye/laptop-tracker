@@ -17,7 +17,7 @@ func main() {
 		Handler: corsMiddleware(mux),
 	}
 
-	mux.HandleFunc("POST /insert", dbInsert)
+	mux.HandleFunc("POST /insert", requireAPIKey(dbInsert))
 	mux.HandleFunc("GET /prices", getPrices)
 
 	go func() {
