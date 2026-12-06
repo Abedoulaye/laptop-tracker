@@ -101,9 +101,9 @@ func fetch(ctx context.Context, apiURL string, accessToken string) ([]ItemSummar
 
 func collectAndInsert(ctx context.Context) error {
 	urls := map[string]string{
-		"thinkpads":      "https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad&category_ids=177&filter=price:[61..140],buyingOptions:{FIXED_PRICE},conditions:{NEW|NEW_OTHER|CERTIFIED_REFURBISHED|EXCELLENT_REFURBISHED|VERY_GOOD_REFURBISHED|GOOD_REFURBISHED|USED}&limit=200",
-		"dell_latitudes": "https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=dell+latitude&category_ids=177&filter=price:[61..140],buyingOptions:{FIXED_PRICE},conditions:{NEW|NEW_OTHER|CERTIFIED_REFURBISHED|EXCELLENT_REFURBISHED|VERY_GOOD_REFURBISHED|GOOD_REFURBISHED|USED}&limit=200",
-		"hp_elitebooks":  "https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=hp+elitebook&category_ids=177&filter=price:[61..140],buyingOptions:{FIXED_PRICE},conditions:{NEW|NEW_OTHER|CERTIFIED_REFURBISHED|EXCELLENT_REFURBISHED|VERY_GOOD_REFURBISHED|GOOD_REFURBISHED|USED}&limit=200",
+		"thinkpads":      "https://api.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad&category_ids=177&filter=price:[61..140],buyingOptions:{FIXED_PRICE},conditions:{NEW|NEW_OTHER|CERTIFIED_REFURBISHED|EXCELLENT_REFURBISHED|VERY_GOOD_REFURBISHED|GOOD_REFURBISHED|USED}&limit=200",
+		"dell_latitudes": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=dell+latitude&category_ids=177&filter=price:[61..140],buyingOptions:{FIXED_PRICE},conditions:{NEW|NEW_OTHER|CERTIFIED_REFURBISHED|EXCELLENT_REFURBISHED|VERY_GOOD_REFURBISHED|GOOD_REFURBISHED|USED}&limit=200",
+		"hp_elitebooks":  "https://api.ebay.com/buy/browse/v1/item_summary/search?q=hp+elitebook&category_ids=177&filter=price:[61..140],buyingOptions:{FIXED_PRICE},conditions:{NEW|NEW_OTHER|CERTIFIED_REFURBISHED|EXCELLENT_REFURBISHED|VERY_GOOD_REFURBISHED|GOOD_REFURBISHED|USED}&limit=200",
 	}
 
 	accessToken, err := getAccessToken(ctx)
