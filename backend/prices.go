@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strconv"
 	"time"
 )
 
@@ -13,6 +14,12 @@ var validTables = map[string]bool{
 	"thinkpads":      true,
 	"dell_latitudes": true,
 	"hp_elitebooks":  true,
+}
+
+var tableFilters = map[string]string{
+	"thinkpads":      "title ILIKE '%thinkpad%'",
+	"dell_latitudes": "title ILIKE '%latitude%'",
+	"hp_elitebooks":  "title ILIKE '%elitebook%'",
 }
 
 type PriceSnapshot struct {
@@ -32,7 +39,14 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 		clientError(w, "invalid request", http.StatusBadRequest)
 		return
 	}
-	sql := fmt.Sprintf("SELECT item_id, title, price_value, condition, collected_at FROM %s ORDER BY collected_at DESC LIMIT 50000", table)
+	days := 90
+	if d := r.URL.Query().Get("days"); d != "" {
+		if n, err := strconv.Atoi(d); err == nil && n > 0 && n <= 365 {
+			days = n
+		}
+	}
+	sql := fmt.Sprintf(`SELECT item_id, title, price_value, condition, collected_at FROM %s	WHERE condition NOT ILIKE '%%parts%%' AND %s AND collected_at > NOW() - INTERVAL '%d days' ORDER BY collected_at DESC`,
+		table, tableFilters[table], days)
 	rows, err := db.Query(ctx, sql)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
@@ -47,7 +61,7 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		var p PriceSnapshot
 		if err := rows.Scan(&p.ItemID, &p.Title, &p.PriceValue, &p.Condition, &p.CollectedAt); err != nil {
-			if errors.Is(err, context.Canceled){
+			if errors.Is(err, context.Canceled) {
 				return
 			}
 			serverError(w, err, "error during scan")
@@ -57,7 +71,7 @@ func getPrices(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := rows.Err(); err != nil {
-		if errors.Is(err, context.Canceled){
+		if errors.Is(err, context.Canceled) {
 			return
 		}
 		serverError(w, err, "error interating over products")

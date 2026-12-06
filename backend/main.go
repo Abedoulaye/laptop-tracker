@@ -17,8 +17,9 @@ func main() {
 		Handler: corsMiddleware(mux),
 	}
 
+	limiter := newRateLimiter(2, 20)
 	mux.HandleFunc("POST /insert", requireAPIKey(dbInsert))
-	mux.HandleFunc("GET /prices", getPrices)
+	mux.HandleFunc("GET /prices", limiter.middleware(getPrices))
 
 	go func() {
 		if err := collectAndInsert(context.Background()); err != nil {
