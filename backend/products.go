@@ -43,7 +43,7 @@ func getAccessToken(ctx context.Context) (string, error) {
 	form.Set("grant_type", "client_credentials")
 	form.Set("scope", "https://api.ebay.com/oauth/api_scope")
 
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://api.sandbox.ebay.com/identity/v1/oauth2/token", strings.NewReader(form.Encode()))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://api.ebay.com/identity/v1/oauth2/token", strings.NewReader(form.Encode()))
 	if err != nil {
 		return "", err
 	}
